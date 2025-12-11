@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Editar produto - Admin{% endblock %}
+{% block content %}
+<h2>{% if product %}Editar{% else %}Novo produto{% endif %}</h2>
+<form method="post">
+<div class="mb-3">
+<label>Título</label>
+<input type="text" name="title" class="form-control" value="{{ product.title if product else '' }}">
+</div>
+<div class="mb-3">
+<label>Preço</label>
+<input type="number" step="0.01" name="price" class="form-control" value="{{ product.price if product else '' }}">
+</div>
+<div class="mb-3">
+<label>Imagem (nome do arquivo em static/img/produtos)</label>
+<input type="text" name="img" class="form-control" value="{{ product.img if product else '' }}">
+</div>
+<div class="mb-3">
+<label>Categoria</label>
+<input type="text" name="category" class="form-control" value="{{ product.category if product else '' }}">
+</div>
+<div class="mb-3">
+<label>Descrição</label>
+<textarea name="description" class="form-control">{{ product.description if product else '' }}</textarea>
+</div>
+<button class="btn btn-success">Salvar</button>
+</form>
+{% endblock %}

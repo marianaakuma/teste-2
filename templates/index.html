@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Home - Loja{% endblock %}
+{% block content %}
+<div class="row">
+<div class="col-12 mb-4">
+<div class="p-4 bg-light rounded"> <!-- banner -->
+<h1>Bem-vinda à nossa loja</h1>
+<p>Promoções e novidades.</p>
+</div>
+</div>
+</div>
+<div class="row">
+{% for p in products %}
+<div class="col-md-4 mb-4">
+<div class="card h-100">
+<img src="{{ url_for('static', filename='img/produtos/' + p.img) }}" class="card-img-top" alt="{{ p.title }}">
+<div class="card-body d-flex flex-column">
+<h5 class="card-title">{{ p.title }}</h5>
+<p class="card-text">R$ {{ '%.2f'|format(p.price) }}</p>
+<div class="mt-auto">
+<a href="{{ url_for('produto', pid=p.id) }}" class="btn btn-primary">Ver produto</a>
+</div>
+</div>
+</div>
+</div>
+{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Produtos - Admin{% endblock %}
+{% block content %}
+<h2>Produtos</h2>
+<a href="{{ url_for('admin_produtos_novo') }}" class="btn btn-primary mb-3">Novo produto</a>
+<table class="table">
+<thead><tr><th>ID</th><th>Título</th><th>Preço</th><th></th></tr></thead>
+<tbody>
+{% for p in products %}
+<tr>
+<td>{{ p.id }}</td>
+<td>{{ p.title }}</td>
+<td>R$ {{ '%.2f'|format(p.price) }}</td>
+<td>
+<a href="{{ url_for('admin_produtos_editar', pid=p.id) }}" class="btn btn-sm btn-outline-secondary">Editar</a>
+<a href="{{ url_for('admin_produtos_remover', pid=p.id) }}" class="btn btn-sm btn-outline-danger">Remover</a>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}
